@@ -1,6 +1,6 @@
-# Bharti Sanskriti Vikash Mission — Official Business & Portfolio Website
+# Bharti Sanskriti Vikash Mission — Minimal Responsive Website
 
-Complete static website package merging the official MSME Udyam registration (`UDYAM-BR-02-0013093`) of **Bharti Sanskriti Vikash Mission** with the leadership portfolio, honors, and press coverage of Founder & Chairman **Manoj Kumar Vats**.
+Complete, minimal, mobile-friendly website package for **Bharti Sanskriti Vikash Mission** (`UDYAM-BR-02-0013093`), founded and chaired by **Manoj Kumar Vats**, with all 5 images bundled inside `images/`.
 
 ## Folder Structure
 ```text
@@ -18,7 +18,3 @@ bharti-sanskriti-vikash-mission/
 │   └── ayush-medical-centre-news-2.webp
 └── README.md
 ```
-
-## How to Run Locally or Deploy
-1. Extract the ZIP folder keeping `index.html`, `css/`, `js/`, and `images/` in the same directory.
-2. Open `index.html` in any browser to preview locally, or upload all files directly to GitHub Pages, Netlify, Vercel, or cPanel `public_html`.

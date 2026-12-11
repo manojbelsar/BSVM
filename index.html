@@ -3,498 +3,383 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <meta name="description" content="Bharti Sanskriti Vikash Mission (UDYAM-BR-02-0013093) — Founded & Chaired by Manoj Kumar Vats. Multi-sector MSME enterprise in Healthcare, Social Work, Real Estate, and Scientific Research in Arwal, Bihar." />
-  <title>Bharti Sanskriti Vikash Mission | Founded by Manoj Kumar Vats</title>
+  <meta name="description" content="Bharti Sanskriti Vikash Mission (UDYAM-BR-02-0013093) — Founded & Chaired by Manoj Kumar Vats. MSME Registered Enterprise in Arwal, Bihar." />
+  <title>Bharti Sanskriti Vikash Mission | Manoj Kumar Vats</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="css/style.css" />
 </head>
 <body>
-  <!-- Top Institutional Bar -->
-  <div class="top-bar">
-    <div class="container top-bar-inner">
-      <div class="top-bar-left">
-        <span class="badge-msme">MSME UDYAM VERIFIED</span>
-        <span class="udyam-id-text">Reg. No: <strong id="udyam-code">UDYAM-BR-02-0013093</strong></span>
-        <button type="button" class="btn-copy-sm" id="copy-udyam-btn" title="Copy Udyam Registration Number">Copy ID</button>
-      </div>
-      <div class="top-bar-right">
-        <span>Est. 12 May 2002</span>
-        <span class="divider">•</span>
-        <span>Belsar, Kaler, Arwal, Bihar - 824127</span>
-      </div>
-    </div>
-  </div>
-
-  <!-- Main Header / Navigation -->
-  <header class="site-header" id="site-header">
+  <!-- Sticky Minimal Header -->
+  <header class="site-header">
     <div class="container header-inner">
-      <a href="#home" class="brand">
-        <div class="brand-emblem">BSVM</div>
-        <div class="brand-text">
-          <span class="brand-title">Bharti Sanskriti Vikash Mission</span>
-          <span class="brand-subtitle">Chairman: Manoj Kumar Vats • MSME Registered Enterprise</span>
-        </div>
+      <a href="#top" class="brand">
+        <span class="brand-mark">BSVM</span>
+        <span class="brand-name">Bharti Sanskriti Vikash Mission</span>
+        <span class="brand-badge">MSME</span>
       </a>
 
-      <nav class="nav-links" id="nav-links">
-        <a href="#leadership">Founder &amp; Leadership</a>
-        <a href="#credentials">MSME Profile</a>
-        <a href="#services">NIC Verticals</a>
-        <a href="#portfolio">Portfolio &amp; Press</a>
-        <a href="#contact">Contact Desk</a>
+      <nav class="nav-desktop" aria-label="Primary">
+        <a href="#leadership">Leadership</a>
+        <a href="#verticals">NIC Verticals</a>
+        <a href="#work">Work &amp; Press</a>
+        <a href="#contact">Contact</a>
       </nav>
 
-      <div class="header-actions">
-        <a href="#contact" class="btn btn-primary">Send Inquiry</a>
-        <button type="button" class="mobile-menu-btn" id="mobile-menu-btn" aria-label="Toggle Menu">
-          <span></span><span></span><span></span>
-        </button>
+      <a href="#contact" class="header-cta">Inquire</a>
+
+      <button type="button" class="menu-btn" id="menu-btn" aria-label="Open Menu" aria-expanded="false">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+          <line x1="3" y1="6" x2="21" y2="6"></line>
+          <line x1="3" y1="12" x2="21" y2="12"></line>
+          <line x1="3" y1="18" x2="21" y2="18"></line>
+        </svg>
+      </button>
+    </div>
+
+    <div class="mobile-drawer" id="mobile-drawer">
+      <div class="container">
+        <div class="mobile-drawer-links">
+          <a href="#leadership">Founder &amp; Leadership</a>
+          <a href="#verticals">Registered NIC Verticals</a>
+          <a href="#work">Work, Honours &amp; Press</a>
+          <a href="#contact">Contact Desk</a>
+        </div>
+        <a href="#contact" class="btn btn-primary">Send Official Inquiry</a>
       </div>
     </div>
   </header>
 
-  <!-- Hero Section -->
-  <section class="hero" id="home">
-    <div class="container hero-grid">
-      <div class="hero-content">
-        <div class="hero-pill">
+  <main id="top">
+    <!-- Hero + Statutory Udyam Ledger -->
+    <section class="hero">
+      <div class="container">
+        <div class="udyam-pill">
           <span class="dot"></span>
-          Government of India MSME Registered • Micro Enterprise (2026-27)
+          <span>Udyam Reg:</span>
+          <code>UDYAM-BR-02-0013093</code>
+          <button type="button" class="copy-pill-btn" id="copy-udyam">Copy</button>
         </div>
-        <h1>24+ Years of Grassroots Healthcare, Social Welfare, Infrastructure &amp; Research</h1>
-        <p class="hero-lead">
-          Founded and chaired by <strong>Manoj Kumar Vats</strong> (World Protection Officer, A.S.M.S Section-08), <strong>Bharti Sanskriti Vikash Mission</strong> operates along NH-139 in Village Belsar, Block Kaler (District Arwal, Bihar) to deliver accredited community health, elderly &amp; disability support, property development, and scientific research since May 2002.
+
+        <h1>Grassroots healthcare, social welfare, infrastructure &amp; research.</h1>
+        <p class="hero-sub">
+          Founded and chaired by <strong>Manoj Kumar Vats</strong> (World Protection Officer, A.S.M.S Section-08), <strong>Bharti Sanskriti Vikash Mission</strong> has served District Arwal, Bihar from Village Belsar (NH-139) since May 2002.
         </p>
-        <div class="hero-cta-group">
-          <a href="#portfolio" class="btn btn-primary btn-lg">Explore Initiatives &amp; Press</a>
-          <a href="#leadership" class="btn btn-outline btn-lg">Meet the Founder</a>
+
+        <div class="hero-actions">
+          <a href="#work" class="btn btn-primary">View Work &amp; Press</a>
+          <a href="#leadership" class="btn btn-ghost">Founder Profile</a>
         </div>
 
-        <div class="hero-stats">
-          <div class="stat-item">
-            <span class="stat-value">2002</span>
-            <span class="stat-label">Year Incorporated</span>
+        <div class="ledger-grid" aria-label="MSME Registration Details">
+          <div class="ledger-cell">
+            <span class="ledger-label">Enterprise Name</span>
+            <span class="ledger-value">Bharti Sanskriti Vikash Mission</span>
           </div>
-          <div class="stat-item">
-            <span class="stat-value">4 NIC</span>
-            <span class="stat-label">Registered Sectors</span>
+          <div class="ledger-cell">
+            <span class="ledger-label">Founder &amp; Chairman</span>
+            <span class="ledger-value">Manoj Kumar Vats</span>
           </div>
-          <div class="stat-item">
-            <span class="stat-value">Arwal</span>
-            <span class="stat-label">DIC Jurisdiction, Bihar</span>
+          <div class="ledger-cell">
+            <span class="ledger-label">Classification (FY 2026-27)</span>
+            <span class="ledger-value">Micro Enterprise • MSME</span>
           </div>
-        </div>
-      </div>
-
-      <div class="hero-card">
-        <div class="cert-card">
-          <div class="cert-header">
-            <div>
-              <span class="cert-tag">UDYAM REGISTRATION CERTIFICATE</span>
-              <h3>Official Enterprise Profile</h3>
-            </div>
-            <span class="cert-status">Active • Micro</span>
+          <div class="ledger-cell">
+            <span class="ledger-label">Incorporated</span>
+            <span class="ledger-value">12 May 2002 (Udyam: 09/12/2026)</span>
           </div>
-          <dl class="cert-details">
-            <div class="cert-row">
-              <dt>Enterprise Name</dt>
-              <dd>BHARTI SANSKRITI VIKASH MISSION</dd>
-            </div>
-            <div class="cert-row">
-              <dt>Founder &amp; Chairman</dt>
-              <dd>Manoj Kumar Vats</dd>
-            </div>
-            <div class="cert-row">
-              <dt>Udyam Number</dt>
-              <dd class="mono">UDYAM-BR-02-0013093</dd>
-            </div>
-            <div class="cert-row">
-              <dt>Incorporation &amp; Commencement</dt>
-              <dd>12/05/2002</dd>
-            </div>
-            <div class="cert-row">
-              <dt>Classification (FY 2026-27)</dt>
-              <dd>Micro Enterprise (Reg. 09/12/2026)</dd>
-            </div>
-            <div class="cert-row">
-              <dt>Registered Unit Address</dt>
-              <dd>Village Belsar, Block Kaler, NH-139, District Arwal, Bihar - 824127</dd>
-            </div>
-            <div class="cert-row">
-              <dt>Supporting Authorities</dt>
-              <dd>DIC Arwal (Bihar) &amp; MSME-DFO Patna</dd>
-            </div>
-          </dl>
-          <div class="cert-footer">
-            <a href="tel:+919955213154" class="cert-link">📞 +91 99552 13154</a>
-            <a href="mailto:manoj.belsar@gmail.com" class="cert-link">✉️ manoj.belsar@gmail.com</a>
+          <div class="ledger-cell">
+            <span class="ledger-label">Registered Office</span>
+            <span class="ledger-value">Village Belsar, Block Kaler, NH-139, Arwal, Bihar - 824127</span>
+          </div>
+          <div class="ledger-cell">
+            <span class="ledger-label">Jurisdiction</span>
+            <span class="ledger-value">DIC Arwal &amp; MSME-DFO Patna</span>
           </div>
         </div>
       </div>
-    </div>
-  </section>
+    </section>
 
-  <!-- Founder & Leadership Profile Section -->
-  <section class="section section-alt" id="leadership">
-    <div class="container">
-      <div class="founder-showcase">
-        <div class="founder-media">
-          <div class="founder-portrait-card">
-            <img src="images/profile.webp" alt="Manoj Kumar Vats — Founder &amp; Chairman, Bharti Sanskriti Vikash Mission" class="founder-portrait" />
-            <div class="founder-caption">
-              <h3>Manoj Kumar Vats</h3>
-              <p>Founder &amp; Chairman, Bharti Sanskriti Vikash Mission (B.S.V.M)</p>
-              <span class="founder-badge">World Protection Officer • A.S.M.S (Section - 08)</span>
-            </div>
-          </div>
-          <div class="founder-event-photo">
-            <img src="images/leadership-development-programme.webp" alt="Manoj Kumar Vats speaking at a Leadership Development Programme" />
-            <span class="photo-tag">Addressing a Leadership Development Programme</span>
-          </div>
+    <!-- Founder & Chairman Section -->
+    <section class="section section-surface" id="leadership">
+      <div class="container founder-grid">
+        <div class="founder-visuals">
+          <figure class="photo-card portrait">
+            <img src="images/profile.webp" alt="Manoj Kumar Vats — Founder &amp; Chairman" />
+            <figcaption class="photo-caption">
+              <strong>Manoj Kumar Vats</strong>
+              Founder &amp; Chairman, Bharti Sanskriti Vikash Mission
+            </figcaption>
+          </figure>
         </div>
 
-        <div class="founder-bio">
-          <span class="section-eyebrow">Founder &amp; Chairman</span>
-          <h2>Leadership Dedicated to Community Welfare, Science &amp; Grassroots Service</h2>
+        <div class="founder-content">
+          <span class="eyebrow">Founder &amp; Leadership</span>
+          <h2>Committed to community dignity, science education &amp; public service.</h2>
           <p>
-            <strong>Manoj Kumar Vats</strong> founded <strong>Bharti Sanskriti Vikash Mission</strong> in May 2002 with a mission to unite practical community healthcare, social welfare, scientific awareness, and sustainable rural development across Bihar.
-          </p>
-          <p>
-            Alongside chairing B.S.V.M, he serves across prominent state and national social, environmental, and scientific bodies—bringing institutional accountability and grassroots reach to every initiative.
+            Manoj Kumar Vats established Bharti Sanskriti Vikash Mission in 2002 to bridge rural healthcare access, social security for senior citizens and persons with disabilities, and applied scientific awareness across Bihar.
           </p>
 
-          <div class="roles-box">
-            <h4>Current Posts &amp; Institutional Responsibilities</h4>
-            <ul class="roles-list">
-              <li>
-                <span class="role-dot"></span>
-                <div>
-                  <strong>Founder &amp; Chairman</strong>
-                  <span>Bharti Sanskriti Vikash Mission (B.S.V.M) — UDYAM-BR-02-0013093</span>
-                </div>
-              </li>
-              <li>
-                <span class="role-dot"></span>
-                <div>
-                  <strong>World Protection Officer</strong>
-                  <span>A.S.M.S (Section - 08)</span>
-                </div>
-              </li>
-              <li>
-                <span class="role-dot"></span>
-                <div>
-                  <strong>State Resource Person</strong>
-                  <span>Hydroponics, Nature Study &amp; Vermicompost</span>
-                </div>
-              </li>
-              <li>
-                <span class="role-dot"></span>
-                <div>
-                  <strong>State Treasurer</strong>
-                  <span>Science for Society, Bihar</span>
-                </div>
-              </li>
-              <li>
-                <span class="role-dot"></span>
-                <div>
-                  <strong>District Co-Ordinator</strong>
-                  <span>Science for Society, Arwal, Bihar</span>
-                </div>
-              </li>
-            </ul>
+          <div class="roles-table">
+            <div class="role-row">
+              <strong>Founder &amp; Chairman</strong>
+              <span>Bharti Sanskriti Vikash Mission (B.S.V.M)</span>
+            </div>
+            <div class="role-row">
+              <strong>World Protection Officer</strong>
+              <span>A.S.M.S (Section - 08)</span>
+            </div>
+            <div class="role-row">
+              <strong>State Resource Person</strong>
+              <span>Hydroponics, Nature Study &amp; Vermicompost</span>
+            </div>
+            <div class="role-row">
+              <strong>State Treasurer</strong>
+              <span>Science for Society, Bihar</span>
+            </div>
+            <div class="role-row">
+              <strong>District Co-Ordinator</strong>
+              <span>Science for Society, Arwal, Bihar</span>
+            </div>
           </div>
 
-          <div class="values-strip">
-            <div class="value-pill"><strong>♥ Humanity</strong><span>People &amp; dignity first</span></div>
-            <div class="value-pill"><strong>✦ Service</strong><span>Practical grassroots aid</span></div>
-            <div class="value-pill"><strong>◈ Equality</strong><span>Respect for every person</span></div>
-            <div class="value-pill"><strong>♡ Compassion</strong><span>Empathy &amp; community support</span></div>
+          <div class="values-row">
+            <div class="value-item"><strong>Humanity</strong><span>Dignity first</span></div>
+            <div class="value-item"><strong>Service</strong><span>Practical aid</span></div>
+            <div class="value-item"><strong>Equality</strong><span>Respect for all</span></div>
+            <div class="value-item"><strong>Compassion</strong><span>Active support</span></div>
           </div>
         </div>
       </div>
-    </div>
-  </section>
+    </section>
 
-  <!-- Institutional Credentials -->
-  <section class="section" id="credentials">
-    <div class="container">
-      <div class="section-header">
-        <span class="section-eyebrow">Institutional Compliance</span>
-        <h2>Verified MSME Registration &amp; Regional Reach</h2>
-        <p>Operating continuously since 12 May 2002 under the Ministry of Micro, Small and Medium Enterprises, Government of India.</p>
-      </div>
-
-      <div class="credentials-grid">
-        <div class="info-box">
-          <div class="info-icon">🏛️</div>
-          <h3>MSME Udyam Accredited</h3>
-          <p>Registered under Udyam Registration Number <strong>UDYAM-BR-02-0013093</strong> under DIC Arwal and MSME-DFO Patna, eligible for Priority Sector Lending (PSL) and government/CSR partnerships.</p>
+    <!-- NIC Verticals -->
+    <section class="section" id="verticals">
+      <div class="container">
+        <div class="section-head">
+          <span class="eyebrow">Registered Scope</span>
+          <h2>National Industry Classification (NIC) Verticals</h2>
+          <p>Four accredited domains registered under the Ministry of Micro, Small and Medium Enterprises, Government of India.</p>
         </div>
-        <div class="info-box">
-          <div class="info-icon">📍</div>
-          <h3>Strategic NH-139 Headquarters</h3>
-          <p>Based at Village Belsar, Block Kaler on NH-139 in District Arwal, Bihar (824127), serving as an active community hub for medical consultations, welfare drives, and training.</p>
+        <div class="nic-list" id="nic-list"></div>
+      </div>
+    </section>
+
+    <!-- Work, Recognition & Press Coverage -->
+    <section class="section section-surface" id="work">
+      <div class="container">
+        <div class="section-head">
+          <span class="eyebrow">Track Record &amp; Press</span>
+          <h2>Recognition, Press Coverage &amp; Initiatives</h2>
+          <p>Documented healthcare operations, institutional honours, and field programs led by Manoj Kumar Vats.</p>
         </div>
-        <div class="info-box">
-          <div class="info-icon">🤝</div>
-          <h3>4 Registered NIC Domains</h3>
-          <p>Authorized across Human Health &amp; Hospital activities, Elderly &amp; Disability Social Work, Real Estate &amp; Leased Property, and Scientific Research &amp; Engineering.</p>
+
+        <div class="press-grid">
+          <article class="press-card">
+            <button type="button" class="press-img-btn" data-zoom-src="images/ayush-shubham-honour.webp" data-zoom-cap="Honoured by Mr. Bhola Kumar, Chairman of Ayush Shubham Institute of Medical Science">
+              <img src="images/ayush-shubham-honour.webp" alt="Manoj Kumar Vats honoured at Ayush Shubham Institute of Medical Science" />
+              <span class="press-zoom">Enlarge</span>
+            </button>
+            <div class="press-body">
+              <span class="press-tag">Recognition</span>
+              <h3>Honoured by Ayush Shubham Institute of Medical Science</h3>
+              <p>Felicitated by Chairman <strong>Mr. Bhola Kumar</strong> in recognition of sustained social service and community development.</p>
+            </div>
+          </article>
+
+          <article class="press-card">
+            <button type="button" class="press-img-btn" data-zoom-src="images/ayush-medical-centre-news-1.webp" data-zoom-cap="Newspaper clipping: Ayush Medical Centre inaugurated in Belsar village">
+              <img src="images/ayush-medical-centre-news-1.webp" alt="Newspaper clipping on Ayush Medical Centre inauguration in Belsar" />
+              <span class="press-zoom">Enlarge</span>
+            </button>
+            <div class="press-body">
+              <span class="press-tag">Newspaper Coverage</span>
+              <h3>Ayush Medical Centre Inaugurated in Belsar</h3>
+              <p>Local press coverage of the Ayush Medical Centre inaugurated at Manoj Kumar Vats's premises in Belsar (Kaler) under Section-08.</p>
+            </div>
+          </article>
+
+          <article class="press-card">
+            <button type="button" class="press-img-btn" data-zoom-src="images/ayush-medical-centre-news-2.webp" data-zoom-cap="Newspaper clipping: Weekly Thursday Ayush consultations (11 AM – 3 PM) at Belsar">
+              <img src="images/ayush-medical-centre-news-2.webp" alt="Newspaper clipping on weekly Thursday Ayush consultation services" />
+              <span class="press-zoom">Enlarge</span>
+            </button>
+            <div class="press-body">
+              <span class="press-tag">Healthcare Access</span>
+              <h3>Weekly Thursday Ayush Consultations</h3>
+              <p>Highlighting weekly outpatient sessions every <strong>Thursday (11:00 AM – 3:00 PM)</strong> by Dr. Vivek Kumar for local residents.</p>
+            </div>
+          </article>
         </div>
-      </div>
-    </div>
-  </section>
 
-  <!-- NIC Registered Service Verticals -->
-  <section class="section section-alt" id="services">
-    <div class="container">
-      <div class="section-header">
-        <span class="section-eyebrow">Registered Scope of Work</span>
-        <h2>National Industry Classification (NIC) Verticals</h2>
-        <p>Click any registered vertical below to inspect its official NIC 2-digit, 4-digit, and 5-digit classifications and operational deliverables.</p>
-      </div>
+        <div class="portfolio-toolbar">
+          <div class="filter-pills" id="filter-pills">
+            <button type="button" class="filter-pill active" data-filter="All">All</button>
+            <button type="button" class="filter-pill" data-filter="86100">Health (86100)</button>
+            <button type="button" class="filter-pill" data-filter="88100">Social Work (88100)</button>
+            <button type="button" class="filter-pill" data-filter="68100">Real Estate (68100)</button>
+            <button type="button" class="filter-pill" data-filter="72100">Research (72100)</button>
+          </div>
+          <button type="button" class="btn btn-ghost btn-sm" id="open-add">+ Add Entry</button>
+        </div>
 
-      <div class="services-grid" id="services-grid">
-        <!-- Rendered dynamically by js/app.js -->
+        <div class="projects-grid" id="projects-grid"></div>
       </div>
-    </div>
-  </section>
+    </section>
 
-  <!-- Portfolio, Recognition & Press Coverage -->
-  <section class="section" id="portfolio">
-    <div class="container">
-      <div class="portfolio-top">
+    <!-- Contact Desk -->
+    <section class="section" id="contact">
+      <div class="container contact-grid">
         <div>
-          <span class="section-eyebrow">Track Record, Recognition &amp; Press</span>
-          <h2>Portfolio, Honours &amp; Newspaper Coverage</h2>
-          <p>Documented healthcare centers, community welfare drives, recognitions, and field programs led by Manoj Kumar Vats and Bharti Sanskriti Vikash Mission.</p>
-        </div>
-        <button type="button" class="btn btn-primary" id="open-add-project-btn">+ Add Portfolio Entry</button>
-      </div>
+          <span class="eyebrow">Contact</span>
+          <h2>Official Communication Desk</h2>
+          <p style="color:var(--ink-secondary);margin-top:0.5rem;">
+            Connect with Chairman <strong>Manoj Kumar Vats</strong> for CSR partnerships, community health camps, property inquiries, or science outreach.
+          </p>
 
-      <!-- Featured Media Stories from Manoj Kumar's Portfolio -->
-      <div class="media-stories-grid">
-        <article class="media-story-card">
-          <div class="media-story-img-wrap" data-lightbox-img="images/ayush-shubham-honour.webp" data-lightbox-title="Honoured by Mr. Bhola Kumar, Chairman of Ayush Shubham Institute of Medical Science">
-            <img src="images/ayush-shubham-honour.webp" alt="Manoj Kumar Vats honoured at Ayush Shubham Institute of Medical Science" />
-            <span class="zoom-hint">Click to enlarge</span>
-          </div>
-          <div class="media-story-body">
-            <span class="nic-chip">RECOGNITION • NIC 88100</span>
-            <h3>Honoured by Ayush Shubham Institute of Medical Science</h3>
-            <p>Manoj Kumar Vats was formally honoured by <strong>Mr. Bhola Kumar, Chairman of Ayush Shubham Institute of Medical Science</strong>, in recognition of his sustained dedication to social service and community development in Bihar.</p>
-          </div>
-        </article>
-
-        <article class="media-story-card">
-          <div class="media-story-img-wrap" data-lightbox-img="images/ayush-medical-centre-news-1.webp" data-lightbox-title="Newspaper Coverage: Ayush Medical Centre Inaugurated at Belsar Village">
-            <img src="images/ayush-medical-centre-news-1.webp" alt="Newspaper clipping reporting inauguration of Ayush medical centre in Belsar village" />
-            <span class="zoom-hint">Click to enlarge</span>
-          </div>
-          <div class="media-story-body">
-            <span class="nic-chip">PRESS COVERAGE • NIC 86100</span>
-            <h3>Ayush Medical Centre Inaugurated in Belsar</h3>
-            <p>Regional newspapers covered the inauguration of the <strong>Ayush Medical Centre</strong> hosted at Manoj Kumar Vats's premises in Belsar village (Kaler) under Section-08, providing local families regular access to qualified Ayush medical consultation.</p>
-          </div>
-        </article>
-
-        <article class="media-story-card">
-          <div class="media-story-img-wrap" data-lightbox-img="images/ayush-medical-centre-news-2.webp" data-lightbox-title="Newspaper Coverage: Weekly Thursday Consultation Services (11 AM – 3 PM) at Belsar">
-            <img src="images/ayush-medical-centre-news-2.webp" alt="Newspaper clipping about weekly Thursday Ayush consultation services in Belsar" />
-            <span class="zoom-hint">Click to enlarge</span>
-          </div>
-          <div class="media-story-body">
-            <span class="nic-chip">COMMUNITY HEALTHCARE • NIC 86100</span>
-            <h3>Weekly Thursday Ayush Consultation Services</h3>
-            <p>Highlighting weekly outpatient consultations held every <strong>Thursday from 11:00 a.m. to 3:00 p.m.</strong> by Ayush physician Dr. Vivek Kumar, offering accessible advice for liver, heart, kidney, respiratory, joint, and chronic conditions.</p>
-          </div>
-        </article>
-      </div>
-
-      <!-- Filterable Project Portfolio -->
-      <div class="filter-bar" id="filter-bar">
-        <button type="button" class="filter-btn active" data-filter="All">All Initiatives</button>
-        <button type="button" class="filter-btn" data-filter="86100">Health (86100)</button>
-        <button type="button" class="filter-btn" data-filter="88100">Social Work (88100)</button>
-        <button type="button" class="filter-btn" data-filter="68100">Real Estate (68100)</button>
-        <button type="button" class="filter-btn" data-filter="72100">Scientific R&amp;D (72100)</button>
-      </div>
-
-      <div class="portfolio-grid" id="portfolio-grid">
-        <!-- Rendered dynamically by js/app.js -->
-      </div>
-    </div>
-  </section>
-
-  <!-- Contact & Inquiry Desk -->
-  <section class="section section-alt" id="contact">
-    <div class="container contact-grid">
-      <div class="contact-info">
-        <span class="section-eyebrow">Official Communication Desk</span>
-        <h2>Connect with Bharti Sanskriti Vikash Mission</h2>
-        <p>Reach out directly to Chairman <strong>Manoj Kumar Vats</strong> and the mission office for government grants, CSR partnerships, healthcare camps, property leasing, or scientific outreach.</p>
-
-        <div class="contact-cards">
-          <div class="contact-card">
-            <span class="contact-label">Founder &amp; Chairman</span>
-            <strong>Manoj Kumar Vats</strong>
-            <span>World Protection Officer, A.S.M.S (Section - 08)</span>
-          </div>
-          <div class="contact-card">
-            <span class="contact-label">Registered Headquarters</span>
-            <strong>Village Belsar, Block Kaler, NH-139</strong>
-            <span>City: Kaler, District Arwal, Bihar — Pin 824127</span>
-          </div>
-          <div class="contact-card">
-            <span class="contact-label">Direct Phone &amp; WhatsApp</span>
-            <a href="tel:+919955213154" class="contact-link">+91 99552 13154</a>
-            <a href="https://wa.me/919955213154" target="_blank" rel="noopener noreferrer" class="whatsapp-link">Chat on WhatsApp →</a>
-          </div>
-          <div class="contact-card">
-            <span class="contact-label">Official Email</span>
-            <a href="mailto:manoj.belsar@gmail.com" class="contact-link">manoj.belsar@gmail.com</a>
-            <span>Response within 1 business day</span>
-          </div>
-        </div>
-      </div>
-
-      <div class="contact-form-wrap">
-        <form id="inquiry-form" class="inquiry-form" action="https://formsubmit.co/ajax/manoj.belsar@gmail.com" method="POST">
-          <h3>Submit an Official Inquiry</h3>
-          <input type="hidden" name="_subject" value="New Business &amp; Portfolio Enquiry - Bharti Sanskriti Vikash Mission" />
-          <input type="hidden" name="_template" value="table" />
-          <input type="hidden" name="_replyto" id="contactReplyTo" value="" />
-          <input type="text" name="_honey" tabindex="-1" autocomplete="off" aria-hidden="true" class="form-honeypot" />
-
-          <div class="form-group">
-            <label for="sender-name">Full Name / Organization *</label>
-            <input type="text" id="sender-name" name="name" required placeholder="e.g., District Welfare Office / Ramesh Kumar" />
-          </div>
-          <div class="form-row">
-            <div class="form-group">
-              <label for="sender-phone">Phone Number *</label>
-              <input type="tel" id="sender-phone" name="phone" required placeholder="+91 98XXXXXXXX" />
+          <div class="contact-list">
+            <div class="contact-item">
+              <span>Founder &amp; Chairman</span>
+              <strong>Manoj Kumar Vats</strong>
             </div>
-            <div class="form-group">
-              <label for="sender-email">Email Address *</label>
-              <input type="email" id="sender-email" name="email" required placeholder="name@organization.org" />
+            <div class="contact-item">
+              <span>Registered Headquarters</span>
+              <strong>Village Belsar, Block Kaler, NH-139, District Arwal, Bihar - 824127</strong>
+            </div>
+            <div class="contact-item">
+              <span>Telephone &amp; WhatsApp</span>
+              <div class="contact-links-inline">
+                <a href="tel:+919955213154">+91 99552 13154</a>
+                <a href="https://wa.me/919955213154" target="_blank" rel="noopener noreferrer">WhatsApp →</a>
+              </div>
+            </div>
+            <div class="contact-item">
+              <span>Email</span>
+              <a href="mailto:manoj.belsar@gmail.com">manoj.belsar@gmail.com</a>
             </div>
           </div>
-          <div class="form-group">
-            <label for="inquiry-department">Department / NIC Vertical *</label>
-            <select id="inquiry-department" name="department" required>
-              <option value="86100 - Human Health & Hospital Activities">NIC 86100 — Human Health &amp; Hospital Activities</option>
-              <option value="88100 - Social Work (Elderly & Disabled)">NIC 88100 — Social Work (Elderly &amp; Disabled)</option>
-              <option value="68100 - Real Estate & Leased Property">NIC 68100 — Real Estate &amp; Leased Property</option>
-              <option value="72100 - Scientific Research & Engineering">NIC 72100 — Scientific Research &amp; Engineering</option>
-              <option value="Leadership / Science for Society / CSR Collaboration">Leadership / Science for Society / CSR Collaboration</option>
-            </select>
-          </div>
-          <div class="form-group">
-            <label for="inquiry-message">Project or Inquiry Details *</label>
-            <textarea id="inquiry-message" name="message" rows="4" required placeholder="Describe your requirement, timeline, or collaboration proposal..."></textarea>
-          </div>
-          <button type="submit" id="contactSubmit" class="btn btn-primary btn-full">Send Official Inquiry</button>
-          <p id="formMessage" class="form-message" role="status" aria-live="polite"></p>
-        </form>
+        </div>
 
-        <div class="saved-inquiries" id="saved-inquiries-box" hidden>
-          <div class="saved-header">
-            <h4>Recent Inquiries Logged (<span id="inquiry-count">0</span>)</h4>
-            <button type="button" class="btn-text-danger" id="clear-inquiries-btn">Clear Log</button>
+        <div class="form-box">
+          <form id="inquiry-form" action="https://formsubmit.co/ajax/manoj.belsar@gmail.com" method="POST">
+            <h3>Send an Inquiry</h3>
+            <input type="hidden" name="_subject" value="New Inquiry - Bharti Sanskriti Vikash Mission" />
+            <input type="hidden" name="_template" value="table" />
+            <input type="hidden" name="_replyto" id="reply-to" value="" />
+            <input type="text" name="_honey" tabindex="-1" autocomplete="off" aria-hidden="true" class="form-honeypot" />
+
+            <div class="field">
+              <label for="f-name">Name / Organization *</label>
+              <input type="text" id="f-name" name="name" required placeholder="Your full name or organization" />
+            </div>
+
+            <div class="field-row">
+              <div class="field">
+                <label for="f-phone">Phone *</label>
+                <input type="tel" id="f-phone" name="phone" required placeholder="+91 98XXXXXXXX" />
+              </div>
+              <div class="field">
+                <label for="f-email">Email *</label>
+                <input type="email" id="f-email" name="email" required placeholder="you@example.com" />
+              </div>
+            </div>
+
+            <div class="field">
+              <label for="f-dept">Vertical / Subject *</label>
+              <select id="f-dept" name="department" required>
+                <option value="NIC 86100 - Human Health & Hospital">NIC 86100 — Human Health &amp; Hospital</option>
+                <option value="NIC 88100 - Social Work (Elderly & Disabled)">NIC 88100 — Social Work (Elderly &amp; Disabled)</option>
+                <option value="NIC 68100 - Real Estate & Leased Property">NIC 68100 — Real Estate &amp; Leased Property</option>
+                <option value="NIC 72100 - Scientific Research & Engineering">NIC 72100 — Scientific Research &amp; Engineering</option>
+                <option value="General / CSR / Science for Society">General / CSR / Science for Society</option>
+              </select>
+            </div>
+
+            <div class="field">
+              <label for="f-msg">Message *</label>
+              <textarea id="f-msg" name="message" rows="4" required placeholder="Write your message or proposal..."></textarea>
+            </div>
+
+            <button type="submit" id="submit-btn" class="btn btn-primary btn-full">Send Inquiry</button>
+            <p id="form-status" class="form-status" role="status" aria-live="polite"></p>
+          </form>
+
+          <div class="logged-box" id="logged-box" hidden>
+            <div class="logged-head">
+              <strong>Saved Inquiries (<span id="logged-count">0</span>)</strong>
+              <button type="button" class="btn-remove" id="clear-logged">Clear</button>
+            </div>
+            <ul class="logged-list" id="logged-list"></ul>
           </div>
-          <ul id="inquiries-list" class="inquiries-list"></ul>
         </div>
       </div>
-    </div>
-  </section>
+    </section>
+  </main>
 
-  <!-- Footer -->
+  <!-- Minimal Footer -->
   <footer class="site-footer">
-    <div class="container footer-inner">
+    <div class="container footer-grid">
       <div>
-        <h4>Bharti Sanskriti Vikash Mission</h4>
-        <p>Founder &amp; Chairman: <strong>Manoj Kumar Vats</strong> • Udyam Reg: <strong>UDYAM-BR-02-0013093</strong></p>
-        <p class="footer-address">Village Belsar, Block Kaler, NH-139, District Arwal, Bihar - 824127</p>
+        <strong>Bharti Sanskriti Vikash Mission</strong>
+        <p>Chairman: Manoj Kumar Vats • Udyam Reg: UDYAM-BR-02-0013093</p>
+        <p>Village Belsar, Block Kaler, NH-139, District Arwal, Bihar - 824127</p>
       </div>
-      <div class="footer-meta">
-        <p>Incorporated: 12 May 2002 • Micro Enterprise (MSME, Govt. of India)</p>
-        <p>DIC Arwal &amp; MSME-DFO Patna Jurisdiction</p>
-        <p>&copy; <span id="current-year"></span> Bharti Sanskriti Vikash Mission. All rights reserved.</p>
+      <div>
+        <p>Est. 12 May 2002 • DIC Arwal &amp; MSME-DFO Patna</p>
+        <p>&copy; <span id="year"></span> Bharti Sanskriti Vikash Mission</p>
       </div>
     </div>
   </footer>
 
-  <!-- Detail Modal (Service / Portfolio Case Study) -->
-  <div class="modal-backdrop" id="detail-modal" hidden>
-    <div class="modal-dialog" role="dialog" aria-modal="true" aria-labelledby="modal-title">
-      <button type="button" class="modal-close" id="close-detail-modal" aria-label="Close Modal">&times;</button>
-      <span class="modal-badge" id="modal-badge">NIC CODE</span>
-      <h3 id="modal-title">Title</h3>
-      <p class="modal-subtitle" id="modal-subtitle"></p>
-      <div class="modal-body" id="modal-body"></div>
-      <div class="modal-actions">
-        <a href="#contact" class="btn btn-primary" id="modal-inquire-btn">Inquire About This Vertical</a>
-        <button type="button" class="btn btn-outline" id="modal-dismiss-btn">Close</button>
-      </div>
+  <!-- Lightbox -->
+  <div class="backdrop" id="lightbox" hidden>
+    <div class="lightbox-box" role="dialog" aria-modal="true">
+      <button type="button" class="lightbox-close" id="lb-close" aria-label="Close">&times;</button>
+      <img id="lb-img" src="" alt="" />
+      <p id="lb-cap"></p>
     </div>
   </div>
 
-  <!-- Image Lightbox Modal -->
-  <div class="modal-backdrop" id="lightbox-modal" hidden>
-    <div class="lightbox-dialog" role="dialog" aria-modal="true" aria-labelledby="lightbox-caption">
-      <button type="button" class="modal-close lightbox-close-btn" id="close-lightbox-modal" aria-label="Close Image">&times;</button>
-      <img id="lightbox-img" src="" alt="" />
-      <p id="lightbox-caption"></p>
-    </div>
-  </div>
-
-  <!-- Add New Portfolio Entry Modal -->
-  <div class="modal-backdrop" id="add-project-modal" hidden>
-    <div class="modal-dialog" role="dialog" aria-modal="true" aria-labelledby="add-modal-title">
-      <button type="button" class="modal-close" id="close-add-modal" aria-label="Close Modal">&times;</button>
-      <span class="modal-badge">PORTFOLIO MANAGER</span>
-      <h3 id="add-modal-title">Add New Portfolio Initiative</h3>
-      <form id="add-project-form" class="inquiry-form mt-1">
-        <div class="form-group">
-          <label for="proj-title">Initiative / Project Title *</label>
-          <input type="text" id="proj-title" required placeholder="e.g., Rural Mobile Health Screening Camp" />
+  <!-- Add Portfolio Entry Modal -->
+  <div class="backdrop" id="add-modal" hidden>
+    <div class="modal-card" role="dialog" aria-modal="true">
+      <button type="button" class="modal-close" id="close-add" aria-label="Close">&times;</button>
+      <h3 style="margin-bottom:1rem;">Add Portfolio Initiative</h3>
+      <form id="add-form">
+        <div class="field">
+          <label for="p-title">Title *</label>
+          <input type="text" id="p-title" required placeholder="e.g., Rural Health Screening Camp" />
         </div>
-        <div class="form-row">
-          <div class="form-group">
-            <label for="proj-nic">NIC Sector *</label>
-            <select id="proj-nic" required>
-              <option value="86100">86100 — Human Health &amp; Hospital</option>
-              <option value="88100">88100 — Social Work (Elderly &amp; Disabled)</option>
-              <option value="68100">68100 — Real Estate &amp; Property</option>
-              <option value="72100">72100 — Scientific Research &amp; Engineering</option>
+        <div class="field-row">
+          <div class="field">
+            <label for="p-nic">NIC Code *</label>
+            <select id="p-nic" required>
+              <option value="86100">86100 — Health</option>
+              <option value="88100">88100 — Social Work</option>
+              <option value="68100">68100 — Real Estate</option>
+              <option value="72100">72100 — Research</option>
             </select>
           </div>
-          <div class="form-group">
-            <label for="proj-year">Year / Status *</label>
-            <input type="text" id="proj-year" required placeholder="e.g., 2026 — Ongoing" />
+          <div class="field">
+            <label for="p-year">Year / Status *</label>
+            <input type="text" id="p-year" required placeholder="e.g., 2026 — Ongoing" />
           </div>
         </div>
-        <div class="form-group">
-          <label for="proj-location">Location *</label>
-          <input type="text" id="proj-location" required placeholder="e.g., Kaler Block, District Arwal, Bihar" />
+        <div class="field">
+          <label for="p-loc">Location *</label>
+          <input type="text" id="p-loc" required placeholder="e.g., Kaler, Arwal, Bihar" />
         </div>
-        <div class="form-group">
-          <label for="proj-summary">Summary &amp; Measurable Impact *</label>
-          <textarea id="proj-summary" rows="3" required placeholder="Briefly describe outcomes, beneficiaries served, or infrastructure specs..."></textarea>
+        <div class="field">
+          <label for="p-sum">Summary *</label>
+          <textarea id="p-sum" rows="3" required placeholder="Key details and outcomes..."></textarea>
         </div>
-        <div class="modal-actions">
-          <button type="submit" class="btn btn-primary">Save to Portfolio</button>
-          <button type="button" class="btn btn-outline" id="cancel-add-btn">Cancel</button>
-        </div>
+        <button type="submit" class="btn btn-primary btn-full">Save Entry</button>
       </form>
     </div>
   </div>
 
-  <!-- Toast Notification -->
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
-
   <script src="js/app.js"></script>
 </body>
 </html>
