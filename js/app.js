@@ -45,76 +45,78 @@ const NIC_DATA = [
   }
 ];
 
-const DEFAULT_PROJECTS = [
-  {
-    id: 'p1',
-    nic: '86100',
-    year: '2026 — Ongoing',
-    title: 'Ayush Medical Centre & Weekly Thursday Clinic',
-    location: 'Village Belsar, Block Kaler, Arwal, Bihar',
-    summary:
-      'Inaugurated under Section-08 with Ayush Shubham Institute of Medical Science; provides weekly Thursday consultations (11:00 AM – 3:00 PM) by Dr. Vivek Kumar.'
-  },
-  {
-    id: 'p2',
-    nic: '88100',
-    year: '2002 — Present',
-    title: 'Senior Citizen & Divyangjan Welfare Outreach',
-    location: 'District Arwal, Bihar',
-    summary:
-      'Ongoing non-residential community assistance, pension/scheme facilitation, and dignity programs for elderly residents and persons with disabilities.'
-  },
-  {
-    id: 'p3',
-    nic: '72100',
-    year: '2024 — 2026',
-    title: 'Hydroponics, Vermicompost & Science Education',
-    location: 'Arwal & Bihar State Programs',
-    summary:
-      'Practical workshops and nature study programs coordinated through Science for Society, Bihar.'
-  },
-  {
-    id: 'p4',
-    nic: '68100',
-    year: '2022 — Present',
-    title: 'NH-139 Institutional & Community Premises',
-    location: 'NH-139, Belsar, Kaler, Arwal (824127)',
-    summary:
-      'Multi-purpose institutional space supporting community medical consultations, training sessions, and local operations.'
-  }
-];
-
 const KEYS = {
-  PROJECTS: 'bsvm_minimal_projects_v1',
   INQUIRIES: 'bsvm_minimal_inquiries_v1'
 };
 
-let projects = [];
-let currentFilter = 'All';
+const DEFAULT_LEGAL = [
+  {
+    id: 'l1',
+    title: 'Udyam Registration (MSME)',
+    number: 'UDYAM-BR-02-0013093',
+    authority: 'Ministry of MSME, Govt. of India (DIC Arwal & MSME-DFO Patna)',
+    date: 'Udyam: 09/12/2026 • Inc. 12 May 2002',
+    status: 'Active',
+    notes: 'Micro Enterprise registered across NIC 86100, 88100, 68100, and 72100.'
+  },
+  {
+    id: 'l2',
+    title: 'Additional Registration / Licence Slot',
+    number: 'Add number here',
+    authority: 'Add issuing authority or department',
+    date: 'Add date / validity',
+    status: 'Pending Update',
+    notes: 'Use "+ Add Registry / Licence" above to record society/trust, tax, health, or local licences.'
+  }
+];
+
+const LEGAL_KEY = 'bsvm_legal_records_v1';
+let legalRecords = [];
+
+
+
+const DEFAULT_GALLERY = [
+  {
+    id: 'g1',
+    title: 'Ayush Medical Centre Inauguration Coverage',
+    domain: 'Healthcare',
+    date: 'Oct 2026',
+    src: 'images/ayush-medical-centre-news-1.webp',
+    caption: 'Inauguration of the Ayush Medical Centre in Belsar village (Kaler, Arwal) for rural outpatient care.'
+  },
+  {
+    id: 'g2',
+    title: 'Weekly Thursday Health Consultation Notice',
+    domain: 'Healthcare',
+    date: 'Oct 2026',
+    src: 'images/ayush-medical-centre-news-2.webp',
+    caption: 'Weekly Thursday consultations (11:00 AM – 3:00 PM) by Dr. Vivek Kumar at Belsar.'
+  },
+  {
+    id: 'g3',
+    title: 'Institutional Felicitations & Community Service',
+    domain: 'Social Welfare',
+    date: '2026',
+    src: 'images/ayush-shubham-honour.webp',
+    caption: 'Felicitation at Ayush Shubham Institute of Medical Sciences for social welfare and community work.'
+  }
+];
+
+const GALLERY_KEY = 'bsvm_domain_gallery_v1';
+let galleryItems = [];
+let currentGalleryFilter = 'All';
+
 
 document.addEventListener('DOMContentLoaded', () => {
   document.getElementById('year').textContent = new Date().getFullYear();
-  loadProjects();
+  loadGallery();
+  loadLegal();
   renderNicList();
-  renderProjects();
+  renderGallery();
+  renderLegal();
   renderInquiries();
   wireEvents();
 });
-
-function loadProjects() {
-  try {
-    const raw = localStorage.getItem(KEYS.PROJECTS);
-    projects = raw ? JSON.parse(raw) : [...DEFAULT_PROJECTS];
-  } catch {
-    projects = [...DEFAULT_PROJECTS];
-  }
-}
-
-function saveProjects() {
-  try {
-    localStorage.setItem(KEYS.PROJECTS, JSON.stringify(projects));
-  } catch {}
-}
 
 function renderNicList() {
   const container = document.getElementById('nic-list');
@@ -145,37 +147,136 @@ function renderNicList() {
   });
 }
 
-function renderProjects() {
-  const grid = document.getElementById('projects-grid');
+function loadGallery() {
+  try {
+    const raw = localStorage.getItem(GALLERY_KEY);
+    galleryItems = raw ? JSON.parse(raw) : [...DEFAULT_GALLERY];
+  } catch {
+    galleryItems = [...DEFAULT_GALLERY];
+  }
+}
+
+function saveGallery() {
+  try {
+    localStorage.setItem(GALLERY_KEY, JSON.stringify(galleryItems));
+  } catch {}
+}
+
+function renderGallery() {
+  const grid = document.getElementById('gallery-grid');
+  if (!grid) return;
+
   const list =
-    currentFilter === 'All'
-      ? projects
-      : projects.filter((p) => p.nic === currentFilter);
+    currentGalleryFilter === 'All'
+      ? galleryItems
+      : galleryItems.filter((item) => item.domain === currentGalleryFilter);
 
   if (!list.length) {
-    grid.innerHTML = `<p style="color:var(--ink-muted)">No initiatives under NIC ${currentFilter} yet.</p>`;
+    grid.innerHTML = `<p style="color:var(--ink-muted)">No gallery photos in "${esc(currentGalleryFilter)}" yet. Click "+ Add Gallery Photo" to add one.</p>`;
     return;
   }
 
   grid.innerHTML = list
     .map(
-      (p) => `
-      <article class="project-card">
-        <div>
-          <div class="project-top">
-            <span class="project-nic">NIC ${esc(p.nic)}</span>
-            <span>${esc(p.year)}</span>
+      (item) => `
+      <article class="gallery-card">
+        <button type="button" class="gallery-media-btn" data-gallery-zoom="${item.id}">
+          <img src="${esc(item.src)}" alt="${esc(item.title)}" />
+          <span class="press-zoom">Enlarge</span>
+        </button>
+        <div class="gallery-body">
+          <div>
+            <div class="gallery-meta">
+              <span class="gallery-domain">${esc(item.domain)}</span>
+              <span class="gallery-date">${esc(item.date)}</span>
+            </div>
+            <h3 style="margin-top:0.55rem;">${esc(item.title)}</h3>
+            <p>${esc(item.caption)}</p>
           </div>
-          <h3>${esc(p.title)}</h3>
-          <div class="project-loc">${esc(p.location)}</div>
-          <p>${esc(p.summary)}</p>
+          <div class="gallery-foot">
+            <span>${item.custom ? 'Custom Entry' : 'Archive'}</span>
+            ${
+              item.custom
+                ? `<button type="button" class="btn-remove" data-gallery-del="${item.id}">Remove</button>`
+                : `<span>Verified</span>`
+            }
+          </div>
         </div>
-        <div class="project-foot">
-          <span>Bharti Sanskriti Vikash Mission</span>
+      </article>
+    `
+    )
+    .join('');
+
+  const lb = document.getElementById('lightbox');
+  const lbImg = document.getElementById('lb-img');
+  const lbCap = document.getElementById('lb-cap');
+
+  grid.querySelectorAll('[data-gallery-zoom]').forEach((btn) => {
+    btn.addEventListener('click', () => {
+      const target = galleryItems.find((g) => g.id === btn.getAttribute('data-gallery-zoom'));
+      if (!target) return;
+      lbImg.src = target.src;
+      lbCap.textContent = `${target.title} (${target.domain}) — ${target.caption}`;
+      lb.hidden = false;
+    });
+  });
+
+  grid.querySelectorAll('[data-gallery-del]').forEach((btn) => {
+    btn.addEventListener('click', () => {
+      galleryItems = galleryItems.filter((g) => g.id !== btn.getAttribute('data-gallery-del'));
+      saveGallery();
+      renderGallery();
+      toast('Gallery photo removed');
+    });
+  });
+}
+
+
+function loadLegal() {
+  try {
+    const raw = localStorage.getItem(LEGAL_KEY);
+    legalRecords = raw ? JSON.parse(raw) : [...DEFAULT_LEGAL];
+  } catch {
+    legalRecords = [...DEFAULT_LEGAL];
+  }
+}
+
+function saveLegal() {
+  try {
+    localStorage.setItem(LEGAL_KEY, JSON.stringify(legalRecords));
+  } catch {}
+}
+
+function renderLegal() {
+  const grid = document.getElementById('legal-grid');
+  if (!grid) return;
+
+  if (!legalRecords.length) {
+    grid.innerHTML = `<p style="color:var(--ink-muted)">No registry or licence numbers added yet. Click "+ Add Registry / Licence" to add one.</p>`;
+    return;
+  }
+
+  grid.innerHTML = legalRecords
+    .map(
+      (rec) => `
+      <article class="legal-card">
+        <div>
+          <div class="legal-top">
+            <div>
+              <h3 class="legal-title">${esc(rec.title)}</h3>
+              <p class="legal-authority">${esc(rec.authority)}</p>
+            </div>
+            <span class="legal-status">${esc(rec.status)}</span>
+          </div>
+          <div class="legal-number-box" style="margin-top:0.75rem;">${esc(rec.number)}</div>
+          ${rec.notes ? `<p class="legal-notes" style="margin-top:0.65rem;">${esc(rec.notes)}</p>` : ''}
+        </div>
+        <div class="legal-foot">
+          <span>${esc(rec.date || 'Record')}</span>
           ${
-            p.custom
-              ? `<button type="button" class="btn-remove" data-del="${p.id}">Remove</button>`
-              : `<span>Verified</span>`
+            rec.custom
+              ? `<button type="button" class="btn-remove" data-legal-del="${rec.id}">Remove</button>`
+              : `<span>Ledger</span>`
           }
         </div>
       </article>
@@ -183,12 +284,12 @@ function renderProjects() {
     )
     .join('');
 
-  grid.querySelectorAll('[data-del]').forEach((btn) => {
+  grid.querySelectorAll('[data-legal-del]').forEach((btn) => {
     btn.addEventListener('click', () => {
-      projects = projects.filter((p) => p.id !== btn.getAttribute('data-del'));
-      saveProjects();
-      renderProjects();
-      toast('Entry removed');
+      legalRecords = legalRecords.filter((r) => r.id !== btn.getAttribute('data-legal-del'));
+      saveLegal();
+      renderLegal();
+      toast('Registry record removed');
     });
   });
 }
@@ -237,70 +338,7 @@ function wireEvents() {
     })
   );
 
-  // Copy Udyam ID
-  document.getElementById('copy-udyam').addEventListener('click', async () => {
-    const id = 'UDYAM-BR-02-0013093';
-    try {
-      await navigator.clipboard.writeText(id);
-      toast('Copied ' + id);
-    } catch {
-      toast(id);
-    }
-  });
-
-  // Portfolio filters
-  document.getElementById('filter-pills').addEventListener('click', (e) => {
-    const pill = e.target.closest('.filter-pill');
-    if (!pill) return;
-    document.querySelectorAll('.filter-pill').forEach((p) => p.classList.remove('active'));
-    pill.classList.add('active');
-    currentFilter = pill.getAttribute('data-filter');
-    renderProjects();
-  });
-
-  // Lightbox
-  const lb = document.getElementById('lightbox');
-  const lbImg = document.getElementById('lb-img');
-  const lbCap = document.getElementById('lb-cap');
-  document.querySelectorAll('[data-zoom-src]').forEach((btn) => {
-    btn.addEventListener('click', () => {
-      lbImg.src = btn.getAttribute('data-zoom-src');
-      lbCap.textContent = btn.getAttribute('data-zoom-cap') || '';
-      lb.hidden = false;
-    });
-  });
-  document.getElementById('lb-close').addEventListener('click', () => (lb.hidden = true));
-  lb.addEventListener('click', (e) => {
-    if (e.target === lb) lb.hidden = true;
-  });
-
-  // Add Initiative Modal
-  const addModal = document.getElementById('add-modal');
-  document.getElementById('open-add').addEventListener('click', () => (addModal.hidden = false));
-  document.getElementById('close-add').addEventListener('click', () => (addModal.hidden = true));
-  addModal.addEventListener('click', (e) => {
-    if (e.target === addModal) addModal.hidden = true;
-  });
-
-  document.getElementById('add-form').addEventListener('submit', (e) => {
-    e.preventDefault();
-    projects.unshift({
-      id: 'p-' + Date.now(),
-      title: document.getElementById('p-title').value.trim(),
-      nic: document.getElementById('p-nic').value,
-      year: document.getElementById('p-year').value.trim(),
-      location: document.getElementById('p-loc').value.trim(),
-      summary: document.getElementById('p-sum').value.trim(),
-      custom: true
-    });
-    saveProjects();
-    renderProjects();
-    e.target.reset();
-    addModal.hidden = true;
-    toast('Initiative added');
-  });
-
-  // Inquiry Form
+// Inquiry Form
   const form = document.getElementById('inquiry-form');
   const statusEl = document.getElementById('form-status');
   const submitBtn = document.getElementById('submit-btn');
@@ -354,10 +392,119 @@ function wireEvents() {
     toast('Log cleared');
   });
 
+
+  // Gallery Domain Filters
+  const gFilterPills = document.getElementById('gallery-filter-pills');
+  if (gFilterPills) {
+    gFilterPills.addEventListener('click', (e) => {
+      const pill = e.target.closest('.filter-pill');
+      if (!pill) return;
+      gFilterPills.querySelectorAll('.filter-pill').forEach((p) => p.classList.remove('active'));
+      pill.classList.add('active');
+      currentGalleryFilter = pill.getAttribute('data-gallery-filter');
+      renderGallery();
+    });
+  }
+
+  // Add Gallery Photo Modal
+  const gModal = document.getElementById('gallery-modal');
+  const openGModal = document.getElementById('open-gallery-add');
+  const closeGModal = document.getElementById('close-gallery-modal');
+  const gForm = document.getElementById('gallery-form');
+
+  if (openGModal && gModal && closeGModal && gForm) {
+    openGModal.addEventListener('click', () => (gModal.hidden = false));
+    closeGModal.addEventListener('click', () => (gModal.hidden = true));
+    gModal.addEventListener('click', (e) => {
+      if (e.target === gModal) gModal.hidden = true;
+    });
+
+    gForm.addEventListener('submit', (e) => {
+      e.preventDefault();
+      const title = document.getElementById('g-title').value.trim();
+      const domain = document.getElementById('g-domain').value;
+      const date = document.getElementById('g-date').value.trim();
+      const fileInput = document.getElementById('g-file');
+      const urlInput = document.getElementById('g-src').value.trim();
+      const caption = document.getElementById('g-cap').value.trim();
+
+      const commitEntry = (imgSrc) => {
+        if (!imgSrc) {
+          toast('Please upload a photo or enter an image path/URL');
+          return;
+        }
+        galleryItems.unshift({
+          id: 'g-' + Date.now(),
+          title,
+          domain,
+          date,
+          src: imgSrc,
+          caption,
+          custom: true
+        });
+        saveGallery();
+        renderGallery();
+        gForm.reset();
+        gModal.hidden = true;
+        toast('Photo added to gallery');
+      };
+
+      if (fileInput && fileInput.files && fileInput.files[0]) {
+        const reader = new FileReader();
+        reader.onload = () => commitEntry(String(reader.result || ''));
+        reader.readAsDataURL(fileInput.files[0]);
+      } else {
+        commitEntry(urlInput);
+      }
+    });
+  }
+
+
+  // Legal Registry Modal
+  const lModal = document.getElementById('legal-modal');
+  const openLModal = document.getElementById('open-legal-add');
+  const closeLModal = document.getElementById('close-legal-modal');
+  const lForm = document.getElementById('legal-form');
+
+  if (openLModal && lModal && closeLModal && lForm) {
+    openLModal.addEventListener('click', () => (lModal.hidden = false));
+    closeLModal.addEventListener('click', () => (lModal.hidden = true));
+    lModal.addEventListener('click', (e) => {
+      if (e.target === lModal) lModal.hidden = true;
+    });
+
+    lForm.addEventListener('submit', (e) => {
+      e.preventDefault();
+      const title = document.getElementById('l-title').value.trim();
+      const number = document.getElementById('l-number').value.trim();
+      const authority = document.getElementById('l-authority').value.trim();
+      const date = document.getElementById('l-date').value.trim();
+      const status = document.getElementById('l-status').value;
+      const notes = document.getElementById('l-notes').value.trim();
+
+      legalRecords.unshift({
+        id: 'l-' + Date.now(),
+        title,
+        number,
+        authority,
+        date,
+        status,
+        notes,
+        custom: true
+      });
+      saveLegal();
+      renderLegal();
+      lForm.reset();
+      lModal.hidden = true;
+      toast('Registry / licence saved');
+    });
+  }
+
   document.addEventListener('keydown', (e) => {
     if (e.key === 'Escape') {
       lb.hidden = true;
-      addModal.hidden = true;
+      if (gModal) gModal.hidden = true;
+      if (lModal) lModal.hidden = true;
     }
   });
 }
